@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Card - Front</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #e8e8e8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .card {
+            width: 400px;
+            height: 220px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .shapes {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 0;
+        }
+        .shape1 {
+            position: absolute;
+            top: 0; left: 0;
+            width: 120px; height: 120px;
+            background: #f7b6b6;
+            border-radius: 0 80px 0 0;
+        }
+        .shape2 {
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 90px; height: 90px;
+            background: #8fa6b6;
+            border-radius: 0 0 0 60px;
+        }
+        .shape3 {
+            position: absolute;
+            top: 0; right: 0;
+            width: 180px; height: 80px;
+            background: #3b4d5c;
+            border-radius: 0 0 80px 0;
+        }
+        .logo {
+            position: absolute;
+            top: 24px; right: 32px;
+            z-index: 2;
+            width: 60px;
+        }
+        .content {
+            position: relative;
+            z-index: 2;
+            padding: 32px 32px 24px 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #222;
+            letter-spacing: 1px;
+        }
+        .role {
+            font-size: 1rem;
+            color: #3b4d5c;
+            font-weight: 500;
+        }
+        .company {
+            font-size: 0.95rem;
+            color: #e57373;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .info {
+            font-size: 0.95rem;
+            color: #444;
+            margin-bottom: 2px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .address {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 8px;
+        }
+        .icon {
+            width: 16px;
+            height: 16px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="shapes">
+        <div class="shape1"></div>
+        <div class="shape2"></div>
+        <div class="shape3"></div>
+    </div>
+    <img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Pleiades_large.png" alt="Logo">
+    <div class="content">
+        <div class="name">ADI BARBU</div>
+        <div class="role">GRAPHICS DESIGNER</div>
+        <div class="company">ADI COMPANY LTD.</div>
+        <div class="info"><span class="icon">📞</span> +880 1937 034992</div>
+        <div class="info"><span class="icon">✉️</span> example@gmail.com</div>
+        <div class="info"><span class="icon">🌐</span> www.graphicsfamily.com</div>
+        <div class="address">92S HOLDING, 51 ROAD, NOAPARA, ABHA</div>
+    </div>
+</div>
+</body>
+</html> 

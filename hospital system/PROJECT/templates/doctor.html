@@ -1,0 +1,265 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Doctor Registration
+{% endblock title %}
+
+{% block body %}
+<div class="doctor-registration-section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        {% with messages=get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert alert-{{category}} alert-dismissible fade show" role="alert">
+          {{message}}
+          <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <div class="glass-card">
+          <div class="card-header">
+            <h2 class="text-center mb-0">Doctor Registration</h2>
+          </div>
+          <div class="card-body">
+            <div class="medical-interface">
+              <div class="hologram-effect">
+                <div class="pulse-circle"></div>
+                <i class="fas fa-user-md hologram-icon"></i>
+              </div>
+            </div>
+            <form action="/doctors" method="post">
+              <div class="form-group">
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                  </div>
+                  <input type="email" class="form-control" name="email" value={{current_user.email}} required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fas fa-user-md"></i></span>
+                  </div>
+                  <input type="text" class="form-control" name="doctorname" placeholder="Doctor Name (e.g. Mahesh, Nandhan)" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fas fa-hospital"></i></span>
+                  </div>
+                  <input type="text" class="form-control" name="dept" list="departments" placeholder="Enter Department (e.g. Gynecology, Homeopathy)" required>
+                  <datalist id="departments">
+                    <option value="Gynecology">
+                    <option value="Homeopathy">
+                    <option value="Cardiology">
+                    <option value="Neurology">
+                    <option value="Orthopedics">
+                    <option value="Pediatrics">
+                    <option value="Dermatology">
+                    <option value="ENT">
+                    <option value="Ophthalmology">
+                    <option value="Psychiatry">
+                    <option value="Dental">
+                    <option value="General Medicine">
+                  </datalist>
+                </div>
+                <small class="form-text text-light">You can type any department name or choose from suggestions</small>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block">
+                <i class="fas fa-user-plus mr-2"></i>Register Doctor
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .doctor-registration-section {
+    background: url("../static/images/hp.jpg") no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    padding: 2rem 0;
+    position: relative;
+  }
+
+  .doctor-registration-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg,
+        rgba(0, 28, 64, 0.85) 0%,
+        rgba(0, 28, 64, 0.8) 100%);
+    z-index: 0;
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    margin-top: 2rem;
+  }
+
+  .card-header {
+    background: linear-gradient(315deg, #0a2472 0%, #0e4d92 74%);
+    color: white;
+    border-radius: 20px 20px 0 0 !important;
+    padding: 1.5rem;
+    border-bottom: none;
+  }
+
+  .card-header h2 {
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  .card-body {
+    padding: 2rem;
+  }
+
+  .medical-interface {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .hologram-effect {
+    position: relative;
+    display: inline-block;
+  }
+
+  .hologram-icon {
+    font-size: 4rem;
+    color: #4fc3f7;
+    position: relative;
+    z-index: 2;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .pulse-circle {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: rgba(79, 195, 247, 0.2);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    animation: pulse 2s infinite;
+  }
+
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+
+  .input-group-text {
+    background: #f8f9fa;
+    border: 1px solid #4fc3f7;
+    color: #0a2472;
+  }
+
+  .form-control {
+    background: #ffffff !important;
+    border: 1px solid #4fc3f7;
+    color: #000 !important;
+    height: 50px;
+    font-weight: 500;
+    font-size: 16px;
+    border-radius: 0.25rem;
+  }
+
+  .form-control:focus {
+    background: #ffffff !important;
+    border-color: #4fc3f7;
+    color: #000 !important;
+    box-shadow: 0 0 0 0.2rem rgba(79, 195, 247, 0.25);
+  }
+
+  .form-control::placeholder {
+    color: #6c757d;
+  }
+
+  .form-text {
+    opacity: 0.9;
+    font-size: 0.85rem;
+    color: #f8f9fa;
+  }
+
+  .btn-primary {
+    background: linear-gradient(45deg, #0a2472, #0e4d92);
+    border: none;
+    height: 50px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: transform 0.3s ease;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(14, 77, 146, 0.4);
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+  }
+
+  @keyframes pulse {
+    0% {
+      transform: translate(-50%, -50%) scale(0.8);
+      opacity: 0.5;
+    }
+    50% {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 0.3;
+    }
+    100% {
+      transform: translate(-50%, -50%) scale(0.8);
+      opacity: 0.5;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .glass-card {
+      margin: 1rem;
+    }
+    
+    .card-body {
+      padding: 1.5rem;
+    }
+
+    .hologram-icon {
+      font-size: 3rem;
+    }
+
+    .pulse-circle {
+      width: 80px;
+      height: 80px;
+    }
+  }
+</style>
+{% endblock body %}

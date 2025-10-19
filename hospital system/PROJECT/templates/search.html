@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Search Results
+{% endblock title %}
+
+{% block body %}
+<div class="container mt-4">
+    <div class="card text-white" style="background: linear-gradient(315deg, #2a5298 0%, #1e3c72 74%);">
+        <div class="card-header">
+            <h4>Search Results for "{{ query }}"</h4>
+        </div>
+        <div class="card-body">
+            {% if doctors %}
+                <div class="row">
+                    {% for doctor in doctors %}
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100 bg-light text-dark">
+                            <div class="card-body">
+                                <h5 class="card-title">Dr. {{ doctor.doctorname }}</h5>
+                                <p class="card-text">
+                                    <strong>Department:</strong> {{ doctor.dept }}<br>
+                                    <strong>Specialization:</strong> {{ doctor.dept }}
+                                </p>
+                                <a href="{{ url_for('patient') }}" class="btn btn-primary">Book Appointment</a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="alert alert-info" role="alert">
+                    No doctors found for the specified department. Please try a different search term.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock body %} 

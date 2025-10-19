@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="glass-card">
+    <h2 class="mb-4"><i class="fas fa-user me-2"></i>Donor Details</h2>
+    <p><strong>Name:</strong> {{ donor.first_name }} {{ donor.last_name }}</p>
+    <p><strong>Age:</strong> {{ donor.age }}</p>
+    <p><strong>Gender:</strong> {{ donor.gender }}</p>
+    <p><strong>Blood Group:</strong> {{ donor.blood_group }}</p>
+    <p><strong>Contact:</strong> {{ donor.contact_number }}</p>
+    <p><strong>Email:</strong> {{ donor.email }}</p>
+    <p><strong>Address:</strong> {{ donor.address }}</p>
+    <p><strong>Medical History:</strong> {{ donor.medical_history }}</p>
+    <a href="{{ url_for('donor_list') }}" class="btn btn-glass mt-3">Back to List</a>
+</div>
+{% endblock %} 

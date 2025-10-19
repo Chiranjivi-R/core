@@ -1,0 +1,182 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Edit Doctor
+{% endblock title %}
+
+{% block body %}
+<div class="doctor-registration-section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        {% with messages=get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert alert-{{category}} alert-dismissible fade show" role="alert">
+          {{message}}
+          <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <div class="glass-card">
+          <div class="card-header">
+            <h2 class="text-center mb-0">Edit Doctor Information</h2>
+          </div>
+          <div class="card-body">
+            <form action="/edit_doctor/{{doctor.did}}" method="post">
+              <div class="form-group">
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                  </div>
+                  <input type="email" class="form-control" name="email" value="{{doctor.email}}" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fas fa-user-md"></i></span>
+                  </div>
+                  <input type="text" class="form-control" name="doctorname" value="{{doctor.doctorname}}" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fas fa-hospital"></i></span>
+                  </div>
+                  <input type="text" class="form-control" name="dept" list="departments" value="{{doctor.dept}}" required>
+                  <datalist id="departments">
+                    <option value="Gynecology">
+                    <option value="Homeopathy">
+                    <option value="Cardiology">
+                    <option value="Neurology">
+                    <option value="Orthopedics">
+                    <option value="Pediatrics">
+                    <option value="Dermatology">
+                    <option value="ENT">
+                    <option value="Ophthalmology">
+                    <option value="Psychiatry">
+                    <option value="Dental">
+                    <option value="General Medicine">
+                  </datalist>
+                </div>
+              </div>
+
+              <div class="d-flex justify-content-between">
+                <button type="submit" class="btn btn-primary">
+                  <i class="fas fa-save mr-2"></i>Save Changes
+                </button>
+                <a href="/manage_doctors" class="btn btn-secondary">
+                  <i class="fas fa-times mr-2"></i>Cancel
+                </a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .doctor-registration-section {
+    background: url("../static/images/hp2.jpg") no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    padding: 2rem 0;
+    position: relative;
+  }
+
+  .doctor-registration-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg,
+        rgba(0, 28, 64, 0.85) 0%,
+        rgba(0, 28, 64, 0.8) 100%);
+    z-index: 0;
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    margin-top: 2rem;
+  }
+
+  .card-header {
+    background: linear-gradient(315deg, #0a2472 0%, #0e4d92 74%);
+    color: white;
+    border-radius: 20px 20px 0 0 !important;
+    padding: 1.5rem;
+    border-bottom: none;
+  }
+
+  .card-body {
+    padding: 2rem;
+  }
+
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+
+  .input-group-text {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+  }
+
+  .form-control {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+  }
+
+  .form-control:focus {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: white;
+  }
+
+  .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .btn {
+    padding: 0.5rem 1.5rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  }
+
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+</style>
+{% endblock body %} 

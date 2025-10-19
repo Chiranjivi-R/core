@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="glass-card">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-white mb-0">
+            <i class="fas fa-users me-2"></i>Donor List
+        </h2>
+        <a href="{{ url_for('donor_register') }}" class="btn btn-glass">
+            <i class="fas fa-user-plus me-2"></i>Add New Donor
+        </a>
+    </div>
+    
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Blood Group</th>
+                    <th>Contact</th>
+                    <th>Email</th>
+                    <th>Last Donation</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for donor in donors %}
+                <tr>
+                    <td>{{ donor.id }}</td>
+                    <td>{{ donor.first_name }} {{ donor.last_name }}</td>
+                    <td>{{ donor.age }}</td>
+                    <td>{{ donor.gender }}</td>
+                    <td>{{ donor.blood_group }}</td>
+                    <td>{{ donor.contact_number }}</td>
+                    <td>{{ donor.email or 'N/A' }}</td>
+                    <td>{{ donor.last_donation_date.strftime('%Y-%m-%d') if donor.last_donation_date else 'Never' }}</td>
+                    <td>
+                        <a href="{{ url_for('donor_view', donor_id=donor.id) }}" class="btn btn-sm btn-glass">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                        <a href="{{ url_for('donor_edit', donor_id=donor.id) }}" class="btn btn-sm btn-glass">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+function viewDonor(id) {
+    // Implement view donor details functionality
+    alert('View donor details for ID: ' + id);
+}
+
+function editDonor(id) {
+    // Implement edit donor functionality
+    alert('Edit donor details for ID: ' + id);
+}
+</script>
+{% endblock %} 

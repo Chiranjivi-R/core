@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row align-items-center min-vh-75">
+    <div class="col-md-6">
+        <div class="glass-card">
+            <h1 class="display-4 text-white mb-4">
+                <i class="fas fa-heartbeat me-2"></i>Blood Management System
+            </h1>
+            <p class="lead text-white mb-4">
+                A modern and efficient system for managing blood donations, inventory, and distribution.
+                Join us in saving lives through proper blood management.
+            </p>
+            <div class="d-grid gap-2 d-md-flex">
+                {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-glass btn-lg">
+                        <i class="fas fa-tachometer-alt me-2"></i>Go to Dashboard
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="btn btn-glass btn-lg">
+                        <i class="fas fa-sign-in-alt me-2"></i>Login
+                    </a>
+                    <a href="{{ url_for('register') }}" class="btn btn-glass btn-lg">
+                        <i class="fas fa-user-plus me-2"></i>Register
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="glass-card">
+            <h2 class="text-white mb-4">Key Features</h2>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="glass-card text-center h-100">
+                        <i class="fas fa-user-plus fa-2x text-white mb-3"></i>
+                        <h4 class="text-white">Donor Management</h4>
+                        <p class="text-white">Register and manage blood donors efficiently</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="glass-card text-center h-100">
+                        <i class="fas fa-vial fa-2x text-white mb-3"></i>
+                        <h4 class="text-white">Inventory Control</h4>
+                        <p class="text-white">Track blood units and their expiry dates</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="glass-card text-center h-100">
+                        <i class="fas fa-chart-line fa-2x text-white mb-3"></i>
+                        <h4 class="text-white">Real-time Analytics</h4>
+                        <p class="text-white">Monitor blood stock levels and distribution</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="glass-card text-center h-100">
+                        <i class="fas fa-bell fa-2x text-white mb-3"></i>
+                        <h4 class="text-white">Stock Alerts</h4>
+                        <p class="text-white">Get notified when blood groups are low</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="glass-card">
+            <h2 class="text-white mb-4">Blood Group Compatibility</h2>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Blood Group</th>
+                            <th>Can Donate To</th>
+                            <th>Can Receive From</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>A+</td>
+                            <td>A+, AB+</td>
+                            <td>A+, A-, O+, O-</td>
+                        </tr>
+                        <tr>
+                            <td>A-</td>
+                            <td>A+, A-, AB+, AB-</td>
+                            <td>A-, O-</td>
+                        </tr>
+                        <tr>
+                            <td>B+</td>
+                            <td>B+, AB+</td>
+                            <td>B+, B-, O+, O-</td>
+                        </tr>
+                        <tr>
+                            <td>B-</td>
+                            <td>B+, B-, AB+, AB-</td>
+                            <td>B-, O-</td>
+                        </tr>
+                        <tr>
+                            <td>AB+</td>
+                            <td>AB+</td>
+                            <td>All Blood Groups</td>
+                        </tr>
+                        <tr>
+                            <td>AB-</td>
+                            <td>AB+, AB-</td>
+                            <td>A-, B-, AB-, O-</td>
+                        </tr>
+                        <tr>
+                            <td>O+</td>
+                            <td>A+, B+, AB+, O+</td>
+                            <td>O+, O-</td>
+                        </tr>
+                        <tr>
+                            <td>O-</td>
+                            <td>All Blood Groups</td>
+                            <td>O-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

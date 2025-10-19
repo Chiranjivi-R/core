@@ -1,0 +1,207 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Patient History
+{% endblock title %}
+
+{% block body %}
+<div class="patient-history-section">
+  <div class="content-wrapper">
+    {% with messages=get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+    <div class="alert alert-{{category}} alert-dismissible fade show" role="alert">
+      {{message}}
+      <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <div class="container mt-4">
+      <div class="card glass-card">
+        <div class="card-header">
+          <h3 class="text-center mb-0">Patient Activity History</h3>
+        </div>
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-hover">
+              <thead class="thead-dark">
+                <tr>
+                  <th scope="col">TID</th>
+                  <th scope="col">PID</th>
+                  <th scope="col">EMAIL</th>
+                  <th scope="col">NAME</th>
+                  <th scope="col">ACTION</th>
+                  <th scope="col">TIMESTAMP</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for post in posts %}
+                <tr class="{% if post.action == 'PATIENT DELETED' %}table-danger{% elif post.action == 'PATIENT INSERTED' %}table-success{% else %}table-info{% endif %}">
+                  <th scope="row">{{post.tid}}</th>
+                  <td>{{post.pid}}</td>
+                  <td>{{post.email}}</td>
+                  <td>{{post.name}}</td>
+                  <td>
+                    <span class="badge {% if post.action == 'PATIENT DELETED' %}badge-danger{% elif post.action == 'PATIENT INSERTED' %}badge-success{% else %}badge-info{% endif %}">
+                      {{post.action}}
+                    </span>
+                  </td>
+                  <td>{{post.timestamp}}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .patient-history-section {
+    background: url('../static/images/doc.jpg') no-repeat center center fixed;
+    background-size: cover;
+    min-height: calc(100vh - 56px);  /* Subtract navbar height */
+    position: relative;
+    margin-top: 56px;  /* Add margin equal to navbar height */
+    padding: 2rem 0;
+  }
+
+  .content-wrapper {
+    position: relative;
+    z-index: 2;
+  }
+
+  .patient-history-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, 
+      rgba(30, 60, 114, 0.8) 0%, 
+      rgba(42, 82, 152, 0.7) 100%
+    );
+    z-index: 1;
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(173, 216, 230, 0.3);
+    backdrop-filter: blur(8px);
+    border-radius: 15px;
+    box-shadow: 
+      0 8px 32px 0 rgba(173, 216, 230, 0.2),
+      0 1px 3px rgba(0, 0, 0, 0.05);
+    position: relative;
+    z-index: 1;
+    margin-top: 20px;
+  }
+
+  .card-header {
+    background: linear-gradient(315deg, #87ceeb 0%, #4682b4 74%);
+    color: white;
+    border-radius: 15px 15px 0 0 !important;
+    padding: 1.25rem;
+    border-bottom: none;
+  }
+
+  .card-header h3 {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+  }
+
+  .table {
+    margin-bottom: 0;
+    background: rgba(255, 255, 255, 0.9);
+  }
+
+  .table thead th {
+    border-top: none;
+    background: rgba(70, 130, 180, 0.2);
+    color: #2a5298;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    padding: 1rem;
+  }
+
+  .badge {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  }
+
+  .table-hover tbody tr:hover {
+    background-color: rgba(135, 206, 235, 0.15);
+    transition: background-color 0.3s ease;
+  }
+
+  .table td, .table th {
+    padding: 1rem;
+    vertical-align: middle;
+    border-top: 1px solid rgba(173, 216, 230, 0.2);
+  }
+
+  .table-danger {
+    background-color: rgba(255, 182, 193, 0.2) !important;
+  }
+
+  .table-success {
+    background-color: rgba(144, 238, 144, 0.2) !important;
+  }
+
+  .table-info {
+    background-color: rgba(135, 206, 235, 0.2) !important;
+  }
+
+  .badge-danger {
+    background: linear-gradient(to right, #ff6b6b, #ff8787);
+    color: white;
+    border: none;
+  }
+
+  .badge-success {
+    background: linear-gradient(to right, #40c057, #51cf66);
+    color: white;
+    border: none;
+  }
+
+  .badge-info {
+    background: linear-gradient(to right, #339af0, #4dabf7);
+    color: white;
+    border: none;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (max-width: 768px) {
+    .table td, .table th {
+      padding: 0.75rem;
+    }
+    
+    .badge {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    .patient-history-section {
+      padding: 1rem 0;
+    }
+  }
+</style>
+{% endblock body %}

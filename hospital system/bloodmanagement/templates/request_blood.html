@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="glass-card">
+    <h2 class="mb-4"><i class="fas fa-plus me-2"></i>Request Blood</h2>
+    <form method="POST">
+        <div class="mb-3">
+            <label for="blood_group" class="form-label text-white">Blood Group</label>
+            <input type="text" class="form-control" id="blood_group" name="blood_group" value="{{ blood_group }}" readonly>
+        </div>
+        <div class="mb-3">
+            <label for="units_required" class="form-label text-white">Units Required</label>
+            <input type="number" class="form-control" id="units_required" name="units_required" min="1" required>
+        </div>
+        <div class="mb-3">
+            <label for="requester_name" class="form-label text-white">Requester Name</label>
+            <input type="text" class="form-control" id="requester_name" name="requester_name" required>
+        </div>
+        <div class="mb-3">
+            <label for="contact_number" class="form-label text-white">Contact Number</label>
+            <input type="text" class="form-control" id="contact_number" name="contact_number" required>
+        </div>
+        <div class="mb-3">
+            <label for="purpose" class="form-label text-white">Purpose</label>
+            <textarea class="form-control" id="purpose" name="purpose" rows="2" required></textarea>
+        </div>
+        <div class="d-grid">
+            <button type="submit" class="btn btn-glass">
+                <i class="fas fa-paper-plane me-2"></i>Submit Request
+            </button>
+            <a href="{{ url_for('out_of_stock') }}" class="btn btn-glass mt-2">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %} 

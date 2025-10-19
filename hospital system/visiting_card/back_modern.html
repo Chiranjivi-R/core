@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Card - Back</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #e8e8e8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .card {
+            width: 400px;
+            height: 220px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+            overflow: hidden;
+            position: relative;
+        }
+        .shapes {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 0;
+        }
+        .shape1 {
+            position: absolute;
+            top: 0; left: 0;
+            width: 120px; height: 120px;
+            background: #f7b6b6;
+            border-radius: 0 80px 0 0;
+        }
+        .shape2 {
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 90px; height: 90px;
+            background: #8fa6b6;
+            border-radius: 0 0 0 60px;
+        }
+        .shape3 {
+            position: absolute;
+            top: 0; right: 0;
+            width: 180px; height: 80px;
+            background: #3b4d5c;
+            border-radius: 0 0 80px 0;
+        }
+        .logo {
+            position: absolute;
+            top: 24px; left: 32px;
+            z-index: 2;
+            width: 60px;
+        }
+        .qr {
+            position: absolute;
+            top: 50%;
+            left: 60%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            width: 70px;
+            height: 70px;
+            background: #fff;
+            border: 2px solid #3b4d5c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+        }
+        .website {
+            position: absolute;
+            bottom: 32px;
+            left: 32px;
+            font-size: 1.05rem;
+            color: #3b4d5c;
+            font-weight: 500;
+            z-index: 2;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="shapes">
+        <div class="shape1"></div>
+        <div class="shape2"></div>
+        <div class="shape3"></div>
+    </div>
+    <img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Pleiades_large.png" alt="Logo">
+    <div class="qr">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=60x60&data=www.graphicsfamily.com" alt="QR Code" width="60" height="60">
+    </div>
+    <div class="website">www.graphicsfamily.com</div>
+</div>
+</body>
+</html> 

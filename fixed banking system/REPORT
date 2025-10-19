@@ -1,0 +1,241 @@
+**RNS INSTITUTE OF TECHNOLOGY**
+
+**Department of Information Science and Engineering**
+
+---
+
+**Mini Project Report**  
+**On**  
+**Banking Management System**
+
+Submitted in partial fulfillment of the requirements as part of Data Structures Laboratory [BCSL305] for the III Semester degree of Bachelor of Engineering in Information Science and Engineering of Visvesvaraya Technological University, Belagavi  
+
+Submitted by:  
+**[Name - USN]**  
+**[Name - USN]**  
+
+Under the guidance of:  
+**Dr. [Guide’s Name]**  
+Associate Professor, Department of ISE  
+
+---
+
+## **Certificate**
+
+Certified that the project work titled "Banking Management System" has been successfully completed by **[Name - USN]**, bonafide students of RNS Institute of Technology, Bengaluru, in partial fulfillment of the requirements as part of Data Structures Laboratory [BCSL305] for the award of a degree in Bachelor of Engineering in Information Science and Engineering of Visvesvaraya Technological University, Belagavi during the academic year 2024-2025.
+
+**Dr. [Guide’s Name]**  
+Associate Professor, Department of ISE  
+
+**Dr. [HOD’s Name]**  
+Professor & Head, Department of ISE
+
+---
+
+## **Acknowledgment**
+
+We express our profound gratitude to the management of RNS Institute of Technology for providing a conducive environment to conduct this project. Our heartfelt thanks to Dr. [Principal’s Name], Principal, and Dr. [Director’s Name], Director, for their support and encouragement.
+
+We wish to thank **Dr. [Guide’s Name]**, Associate Professor, Department of Information Science and Engineering, for their valuable guidance and support throughout this project.
+
+---
+
+## **Abstract**
+
+The "Banking Management System" project is a comprehensive system aimed at simulating banking operations such as account management, deposits, withdrawals, and administrative tasks. Utilizing file handling and structures in C, this system provides an efficient and user-friendly interface for both customers and managers. The project demonstrates the application of fundamental data structures to develop a functional and scalable solution for real-world banking scenarios.
+
+---
+
+## **Table of Contents**
+
+- ABSTRACT	i  
+- CHAPTER 1: INTRODUCTION	1  
+  1.1 Problem Statement	1  
+  1.2 Motivation	1  
+  1.3 Objectives	2  
+- CHAPTER 2: DATA STRUCTURES USED	3  
+  2.1 Introduction	3  
+  2.2 Operations	3  
+- CHAPTER 3: SYSTEM REQUIREMENTS	4  
+- CHAPTER 4: DESIGN	5  
+  4.1 Flowchart//Pseudocode//Algorithm//Use-Case Diagram	5  
+- CHAPTER 5: IMPLEMENTATION	7  
+- CHAPTER 6: RESULTS	11  
+- CHAPTER 7: CONCLUSION	16  
+- CHAPTER 8: ADVANTAGES, LIMITATIONS, AND APPLICATIONS	17  
+- CHAPTER 9: REFERENCES	18
+
+---
+
+## **Chapter 1: Introduction**
+
+### 1.1 Problem Statement
+
+Manual banking systems face inefficiencies in data management, security, and customer service. These systems often involve lengthy paperwork and are prone to human errors, leading to dissatisfied customers and delayed services. This project aims to address these challenges by developing an automated and streamlined system for banking operations.
+
+### 1.2 Motivation
+
+The motivation for this project arises from the increasing demand for efficient, reliable, and secure digital banking systems. Traditional banking operations involve manual processes that are prone to delays and errors, often compromising customer satisfaction. By automating banking processes, this project aims to eliminate bottlenecks and foster seamless customer experiences.
+
+Additionally, this project offers students a platform to integrate theoretical knowledge with real-world applications. It provides an opportunity to explore advanced programming concepts such as file handling, data structures, and system design. The skills and insights gained from this project can serve as a stepping stone for future innovations in banking technology.
+
+### 1.3 Objectives
+
+- Automate account management processes.  
+- Ensure data integrity and security.  
+- Provide an intuitive interface for customers and managers.  
+- Facilitate easy modifications and scalability for future enhancements.
+
+---
+
+## **Chapter 2: Data Structures Used**
+
+### 2.1 Introduction
+
+The Banking Management System extensively uses fundamental data structures to ensure efficient data management and operations. Structures such as files and arrays are key to this implementation.
+
+### 2.2 Data Structures Used
+
+#### File Handling
+- Enables persistent data storage, ensuring that account details are not lost between program executions.
+- Files are used to store account and manager data, providing easy retrieval and updates.
+
+#### Arrays
+- Arrays are used for temporary storage and quick access to data during program execution.
+- Simplifies management of fixed-size data such as manager credentials.
+
+---
+
+### 2.3 Operations of Two Modes
+
+#### Manager Mode
+- **Login:** The manager logs in using a unique ID and password.
+- **List Accounts:** Displays details of all existing accounts.
+- **Add Account:** Allows the creation of new customer accounts.
+- **Modify Account:** Updates details of existing accounts.
+- **Delete Account:** Removes customer accounts from the system.
+- **Search Account:** Finds specific customer records by name or number.
+
+#### Customer Mode
+- **Login:** Customers log in using their account number and PIN.
+- **View Balance:** Displays the current account balance.
+- **Deposit:** Allows the customer to deposit money into their account.
+- **Withdraw:** Enables withdrawal of funds if sufficient balance exists.
+- **Exit:** Logs out of the system and updates account data in the files.
+- Arrays are used for temporary storage and quick access to data during program execution.
+- Simplifies management of fixed-size data such as manager credentials.
+
+#### Structures
+- `struct account`: Represents customer data, including name, account number, pin, and balance.
+- `struct profile`: Stores manager credentials, such as ID and password.
+
+---
+
+## **Chapter 3: System Requirements**
+
+### 3.1 Hardware Requirements
+
+- Processor: Intel i5 or higher  
+- RAM: 4GB minimum  
+- Storage: 500MB free space  
+
+### 3.2 Software Requirements
+
+- OS: Windows/Linux  
+- Compiler: GCC  
+
+---
+
+## **Chapter 4: Design**
+
+### 4.1 Flowchart
+
+- The system starts with a login screen.
+- Branches to customer or manager functionalities based on user input.
+- Executes operations such as deposit, withdrawal, or account management.
+
+---
+
+## **Chapter 5: Implementation**
+
+### Code Highlights
+
+#### Key Features:
+- Customer and Manager modes.
+- File-based data storage.
+
+```c
+struct account {
+    int num;
+    int pin;
+    int balance;
+    char name[100];
+};
+```
+
+#### Functions:
+- `deposit()`: Adds money to the account.
+- `withdraw()`: Deducts money from the account.
+- `list()`: Lists all accounts.
+
+---
+
+## **Chapter 6: Results**
+
+### Sample Outputs
+
+#### Manager View:
+1. List of accounts:
+```
+Name            Account Number   Pin   Balance
+John Doe        1001            1234  5000
+```
+
+#### Customer View:
+1. Deposit operation:
+```
+Enter the amount to deposit: 1000
+Deposit successful!
+Updated Account Balance: 6000
+```
+
+---
+
+## **Chapter 7: Conclusion**
+
+The Banking Management System effectively addresses inefficiencies in manual banking processes by leveraging automation and secure data handling. This project highlights the practical application of programming concepts such as file handling and data structures, offering a comprehensive solution for account management, deposits, and withdrawals.
+
+In the future, the system could be enhanced with a graphical user interface, robust database integration, and real-time transaction features to cater to larger-scale banking operations. This project serves as a foundational step toward innovative digital banking solutions.
+
+---
+
+## **Chapter 8: Advantages, Limitations, and Applications**
+
+### 8.1 Advantages
+
+- **Efficiency**: Automates banking processes, significantly reducing manual efforts and errors.
+- **Security**: Provides secure access through PINs for customers and IDs for managers, safeguarding sensitive information.
+- **Scalability**: Can handle multiple accounts and expand easily for additional features.
+- **Data Persistence**: Ensures no loss of information by leveraging file-based storage mechanisms.
+- **Cost-Effective**: Operates on minimal hardware requirements, making it suitable for small-scale implementations.
+
+### 8.2 Limitations
+
+- **Limited Interface**: Operates via console-based interaction, lacking a graphical user interface for better user experience.
+- **Storage Efficiency**: File-based storage may not be ideal for large-scale systems compared to modern database solutions.
+- **Manual Data Entry**: Requires manual entry of credentials and account details, which can be time-consuming.
+
+### 8.3 Applications
+
+- **Educational Tool**: Serves as a learning platform for students to understand file handling, data structures, and system design.
+- **Small-Scale Banking Systems**: Ideal for rural banking operations or cooperative societies with minimal technological infrastructure.
+- **Prototyping and Testing**: Can be used as a prototype for larger-scale banking solutions, providing insights into system behavior and requirements.
+- **Simulation**: Aids in simulating real-world banking processes for training purposes.
+
+---
+
+## **Chapter 9: References**
+
+1. "Programming in C" by Dennis Ritchie.  
+2. VTU Data Structures Laboratory Guidelines.
+

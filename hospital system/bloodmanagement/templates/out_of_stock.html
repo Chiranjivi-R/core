@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="glass-card">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-white mb-0">
+            <i class="fas fa-exclamation-triangle me-2"></i>Out of Stock Blood Groups
+        </h2>
+        <a href="{{ url_for('blood_inventory') }}" class="btn btn-glass">
+            <i class="fas fa-vial me-2"></i>Back to Inventory
+        </a>
+    </div>
+    
+    <div class="row mb-4">
+        {% for blood_group in ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'] %}
+            {% set is_out_of_stock = true %}
+            {% for item in inventory %}
+                {% if item.blood_group == blood_group and (item.status == 'Available' or item.status == 'Reserved') and item.units > 0 %}
+                    {% set is_out_of_stock = false %}
+                {% endif %}
+            {% endfor %}
+            {% if is_out_of_stock %}
+            <div class="col-md-3 mb-3">
+                <div class="glass-card text-center bg-danger bg-opacity-25">
+                    <h3 class="text-white mb-2">{{ blood_group }}</h3>
+                    <h4 class="text-white">Out of Stock</h4>
+                </div>
+            </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Blood Group</th>
+                    <th>Status</th>
+                    <th>Last Updated</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for blood_group in ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'] %}
+                    {% set total_units = 0 %}
+                    {% set last_updated = None %}
+                    {% for item in inventory %}
+                        {% if item.blood_group == blood_group and (item.status == 'Available' or item.status == 'Reserved') %}
+                            {% set total_units = total_units + item.units %}
+                            {% set last_updated = item.created_at %}
+                        {% endif %}
+                    {% endfor %}
+                    <tr>
+                        <td>{{ blood_group }}</td>
+                        <td>
+                            {% if total_units > 0 %}
+                                <span class="badge bg-success">Available</span>
+                            {% else %}
+                                <span class="badge bg-danger">Out of Stock</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ last_updated.strftime('%Y-%m-%d %H:%M') if last_updated else 'N/A' }}</td>
+                        <td>
+                            {% if total_units == 0 %}
+                                <a href="{{ url_for('request_blood', blood_group=blood_group) }}" class="btn btn-sm btn-glass">
+                                    <i class="fas fa-plus me-1"></i>Request Blood
+                                </a>
+                            {% else %}
+                                <span class="text-muted">In Stock</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+function requestBlood(bloodGroup) {
+    // Implement blood request functionality
+    alert('Request blood for group: ' + bloodGroup);
+}
+</script>
+{% endblock %} 
